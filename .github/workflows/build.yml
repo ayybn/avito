@@ -30,6 +30,21 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer cython==0.29.36
 
+      - name: Prefer stable Android Build Tools
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import buildozer.targets.android as android
+          path = Path(android.__file__)
+          source = path.read_text()
+          old = "        latest_v_build_tools = sorted(available_v_build_tools)[-1]"
+          new = "        stable_v_build_tools = [v for v in available_v_build_tools if not v.is_prerelease]\n        latest_v_build_tools = sorted(stable_v_build_tools or available_v_build_tools)[-1]"
+          if old not in source:
+              raise SystemExit("Could not locate Buildozer build-tools selection code")
+          path.write_text(source.replace(old, new, 1))
+          print("Patched Buildozer to ignore preview build-tools versions")
+          PY
+
       - name: Build debug APK
         run: buildozer -v android debug
 

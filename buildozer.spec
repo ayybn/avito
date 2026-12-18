@@ -12,9 +12,8 @@ android.permissions = INTERNET
 android.api = 35
 android.minapi = 23
 android.archs = arm64-v8a
-android.build_tools_version = 35.0.0
 android.accept_sdk_license = True
-p4a.branch = develop
+p4a.branch = master
 
 [buildozer]
 log_level = 2
